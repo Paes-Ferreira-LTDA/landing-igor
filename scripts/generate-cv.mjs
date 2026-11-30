@@ -41,18 +41,17 @@ function html(t) {
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2937; font-size: 10px; line-height: 1.42; }
 
-    .header { background: #021C35; color: #fff; padding: 22px 40px 18px; }
-    .header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
-    .rule { width: 44px; height: 3px; background: #C9A227; margin: 10px 0; }
-    .role { font-size: 13px; font-weight: 600; color: #60A5FA; }
-    .contacts { margin-top: 10px; font-size: 9.5px; color: rgba(255,255,255,.75); }
-    .contacts span + span::before { content: "·"; margin: 0 7px; color: rgba(255,255,255,.35); }
+    .header { background: #021C35; color: #fff; padding: 14px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+    .rule { width: 36px; height: 2px; background: #C9A227; margin: 5px 0; }
+    .role { font-size: 12px; font-weight: 600; color: #60A5FA; }
+    .contacts { display: flex; flex-direction: column; align-items: flex-end; font-size: 9.5px; line-height: 1.5; color: rgba(255,255,255,.75); }
 
-    .body { padding: 18px 40px 12px; }
-    h2 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #021C35; margin: 14px 0 7px; padding-bottom: 4px; border-bottom: 2px solid #C9A227; }
+    .body { padding: 12px 40px 0; }
+    h2 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #021C35; margin: 10px 0 5px; padding-bottom: 3px; border-bottom: 2px solid #C9A227; }
     h2:first-child { margin-top: 0; }
 
-    .job { margin-bottom: 9px; page-break-inside: avoid; }
+    .job { margin-bottom: 6px; page-break-inside: avoid; }
     .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .job-title { font-size: 11.5px; font-weight: 700; color: #111827; }
     .job-org { font-weight: 600; color: #2563EB; }
@@ -65,12 +64,14 @@ function html(t) {
     .edu li { list-style: none; }
     .edu { margin-left: 0; }
 
-    .footer { margin-top: 10px; font-size: 8.5px; color: #9CA3AF; text-align: center; }
+    .footer { margin-top: 6px; font-size: 8.5px; color: #9CA3AF; text-align: center; }
   </style></head><body>
     <div class="header">
-      <h1>${esc(shared.name)}</h1>
-      <div class="rule"></div>
-      <div class="role">${esc(t.role)}</div>
+      <div>
+        <h1>${esc(shared.name)}</h1>
+        <div class="rule"></div>
+        <div class="role">${esc(t.role)}</div>
+      </div>
       <div class="contacts">
         <span>${esc(shared.email)}</span>
         <span>${esc(shared.linkedin)}</span>
